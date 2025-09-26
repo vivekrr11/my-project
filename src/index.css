@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Source+Sans+Pro:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CellStart Brand Design System - Premium Wellness Aesthetic */
+
+@layer base {
+  :root {
+    /* Brand Colors - Based on CellStart Guidelines */
+    --background: 0 0% 100%;
+    --foreground: 210 100% 18%; /* #002f5c */
+    
+    /* CellStart Primary Brand Colors */
+    --brand-navy: 210 100% 18%; /* #002f5c - Headers */
+    --brand-blue: 213 100% 51%; /* #0057a6 - Body text */
+    --brand-light-blue: 213 100% 95%; /* Light blue tint */
+    --brand-gradient-start: 210 100% 18%;
+    --brand-gradient-end: 213 100% 51%;
+    
+    /* UI Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 210 100% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 100% 18%;
+    
+    --primary: 210 100% 18%; /* Brand navy */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 213 100% 95%; /* Light brand blue */
+    --secondary-foreground: 210 100% 18%;
+    
+    --accent: 213 100% 51%; /* Brand blue */
+    --accent-foreground: 0 0% 100%;
+    
+    --muted: 220 13% 95%;
+    --muted-foreground: 213 100% 51%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 210 100% 18%;
+    
+    /* Premium Design Tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--brand-navy)), hsl(var(--brand-blue)));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(var(--brand-light-blue)));
+    --gradient-overlay: linear-gradient(135deg, hsl(var(--brand-navy) / 0.9), hsl(var(--brand-blue) / 0.8));
+    
+    --shadow-premium: 0 20px 60px -10px hsl(var(--brand-navy) / 0.15);
+    --shadow-glow: 0 0 40px hsl(var(--brand-blue) / 0.2);
+    --shadow-card: 0 10px 30px -5px hsl(var(--brand-navy) / 0.1);
+    
+    --transition-premium: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    --radius: 1rem;
+
+  }
+  
+  .dark {
+    /* Dark mode with brand colors */
+    --background: 210 100% 8%;
+    --foreground: 0 0% 98%;
+    --brand-navy: 210 100% 25%;
+    --brand-blue: 213 100% 65%;
+    --brand-light-blue: 213 50% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  
+  /* Typography System */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-brand-navy;
+  }
+  
+  p {
+    @apply text-brand-blue;
+  }
+}
+
+@layer components {
+  /* Premium Animation Classes */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .animate-fade-in-scale {
+    animation: fadeInScale 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out forwards;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-navy to-brand-blue bg-clip-text text-transparent;
+  }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .section-gradient {
+    background: var(--gradient-subtle);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
